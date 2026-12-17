@@ -8,9 +8,13 @@
   <ItemGroup>
     <FrameworkReference Include="Microsoft.AspNetCore.App" />
     <PackageReference Include="Microsoft.Data.Sqlite" Version="10.0.15" />
+    <PackageReference Include="Npgsql" Version="10.0.4" />
     <PackageReference Include="Jint" Version="4.17.0" />
     <Compile Include="../server/A2Protocol.cs;../server/A2Worker.cs;../server/AtlasStore.cs;../server/ProjectModel.cs" />
     <Using Include="Microsoft.AspNetCore.Http" />
     <EmbeddedResource Include="../../03-source/electron/model.cjs" LogicalName="Atlas.Model" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="../../03-source/a2-runtime/**/*" Link="a2/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>
