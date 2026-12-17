@@ -1,0 +1,65 @@
+{
+  "author": "Service Atlas",
+  "productName": "Service Atlas",
+  "version": "0.36.0",
+  "devDependencies": {
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "electron": "45.2.1",
+    "@vitejs/plugin-react": "6.2.1",
+    "vite": "8.3.5",
+    "@types/node": "26.6.6",
+    "playwright-core": "1.64.1",
+    "@electron-forge/cli": "8.0.1",
+    "typescript": "7.0.2"
+  },
+  "config": {
+    "forge": {
+      "packagerConfig": {
+        "asar": false,
+        "executableName": "ServiceAtlas",
+        "electronZipDir": ".cache/electron",
+        "ignore": [
+          "^/src",
+          "^/public",
+          "^/test",
+          "^/tsconfig.json",
+          "^/vite.config.ts",
+          "^/.cache",
+          "^/out",
+          "^/\\.test-db-",
+          "^/scripts",
+          "^/a2$",
+          "^/installer",
+          "^/dev-profile"
+        ]
+      },
+      "makers": []
+    }
+  },
+  "license": "UNLICENSED",
+  "name": "service-atlas-prototype",
+  "type": "module",
+  "main": "electron/main.cjs",
+  "dependencies": {
+    "react": "19.3.1",
+    "bpmn-js": "18.16.0",
+    "elkjs": "0.12.1",
+    "@xyflow/react": "12.12.1",
+    "react-dom": "19.3.1"
+  },
+  "scripts": {
+    "build": "node scripts/build-model.cjs && tsc --noEmit && vite build",
+    "build:web": "tsc --noEmit && vite build --mode atlas-web --outDir ../web/dist --emptyOutDir",
+    "build:server": "node scripts/build-model.cjs && tsc --noEmit && vite build --mode atlas-server --outDir ../web/server/wwwroot --emptyOutDir",
+    "build:a2": "pwsh -NoLogo -NoProfile -File scripts/build-a2.ps1",
+    "package": "npm run build:a2 && npm run build && electron-forge package",
+    "test": "node scripts/build-model.cjs && node --experimental-strip-types --test test/*.test.ts",
+    "start": "electron ."
+  },
+  "allowScripts": {
+    "electron@45.2.1": true,
+    "better-sqlite3@13.0.3": true
+  },
+  "description": "Локальный прототип моделирования сервисов"
+}

@@ -1,0 +1,31 @@
+.app .comet-track {
+  pointer-events: none;
+  color: var(--accent);
+}
+
+.app .comet-track stop {stop-color: currentColor;}
+.app .comet-track circle {fill: currentColor;}
+.app .comet-track .response-flow {color: var(--good);}
+.app .comet-track .meeting-flow {color: color-mix(in srgb, var(--accent) 55%, var(--good));}
+.app .comet-track .wave-mixed {stop-color: color-mix(in srgb, var(--accent) 55%, var(--good));}
+.app .comet-track .wave-response {stop-color: var(--good);}
+.app:has(.modal-backdrop) .comet-track {visibility: hidden;}
+
+.app .edge-label.comet-label {
+  background: color-mix(in srgb, var(--surface) 94%, transparent);
+}
+
+.app .comet-label[data-comet-lit]::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  padding: 1.5px;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(ellipse 32px 24px at var(--comet-label-x, -200px) var(--comet-label-y, -200px),
+    var(--accent), transparent);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+}
+
+.app:has(.modal-backdrop) .comet-label::after {visibility: hidden;}

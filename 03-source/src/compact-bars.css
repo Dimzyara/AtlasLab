@@ -1,0 +1,275 @@
+.app .workspace-content > .commandbar {
+  justify-content: center;
+  gap: 5px;
+  padding: 5px 6px;
+  border-radius: 24px;
+}
+
+.app .command-well {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 1px;
+  padding: 2px;
+  border-radius: 999px;
+  background: #273b531a;
+  box-shadow: inset 0 1px 3px #26364e24, inset 0 0 0 1px #26364e13;
+}
+
+.app[data-theme='dark'] .command-well {
+  background: #0b0e15a0;
+  box-shadow: inset 0 1px 3px #0006, inset 0 0 0 1px #ffffff0d;
+}
+
+.app .commandbar .command-well > button,
+.app .workspace-content > .tools :is(.history-well, .zoom-well) > button {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  min-height: 30px;
+  padding: 6px;
+  border-radius: 50%;
+  color: var(--text);
+  background: transparent;
+  box-shadow: none;
+}
+
+.app .workspace-content > .tools :is(.history-well, .zoom-well) > button {
+  width: 28px;
+  padding: 2px;
+  line-height: 1;
+}
+
+.app .command-well > button:not(:disabled):hover {
+  background: var(--raised);
+}
+
+.app .commandbar .command-well > button.active,
+.app .commandbar .command-well > button[aria-current='page'] {
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.app .command-popover {
+  --command-popover-scale: 0.95;
+  --command-popover-ease: cubic-bezier(0.215, 0.61, 0.355, 1);
+  position: absolute;
+  z-index: 52;
+  overflow: auto;
+  scrollbar-width: thin;
+  padding: 14px;
+  border: 1px solid var(--hairline);
+  border-radius: 20px;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 10px 30px var(--neutral-shadow);
+  display: none;
+  opacity: 0;
+  scale: var(--command-popover-scale);
+  pointer-events: none;
+  transition: opacity 150ms var(--command-popover-ease), scale 150ms var(--command-popover-ease);
+  transition: opacity 150ms var(--command-popover-ease), scale 150ms var(--command-popover-ease),
+    display 150ms allow-discrete;
+}
+
+.app .command-popover[data-open="true"] {
+  display: block;
+  opacity: 1;
+  scale: 1;
+  pointer-events: auto;
+  transition-duration: 220ms;
+}
+
+.app .command-popover[data-open="false"][data-animate-exit="false"] {
+  transition-duration: 0s;
+}
+
+@starting-style {
+  .app .command-popover[data-open="true"] {
+    opacity: 0;
+    scale: var(--command-popover-scale);
+  }
+}
+
+.app.reduced-motion .command-popover {
+  --command-popover-scale: 1;
+}
+
+.app .command-popover h2 {
+  margin: 0 0 10px;
+  font-size: 15px;
+  color: var(--text);
+}
+
+.app .command-popover :is(label, input, select, button) {
+  font-size: 13px;
+}
+
+.app .command-popover button {
+  min-height: 30px;
+  padding: 5px 10px;
+  border-radius: 20px;
+}
+
+.command-search-field {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 10px;
+}
+
+.command-search-field > button {
+  flex: none;
+}
+
+.app .command-catalogue {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  margin-top: 12px;
+  color: var(--text);
+  background: var(--subtle);
+}
+
+.command-catalogue kbd {
+  font: inherit;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.app .command-popover .scenario-heading {
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.app .command-popover .scenario-heading > div {
+  flex: 1 1 150px;
+}
+
+.app .command-popover :is(.scenario-heading, .scenario-step) strong {
+  font-size: 13px;
+}
+
+.app .command-popover .scenario-step {
+  align-items: start;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.app .command-popover .step-copy {
+  flex: 1 1 240px;
+}
+
+.app .workspace-panel[data-panel='tools'] {
+  container: diagram-tools / inline-size;
+}
+
+.app .workspace-content > .tools {
+  overflow: visible;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: safe center;
+  gap: 4px;
+  padding: 2px 6px;
+  border-radius: 24px;
+}
+
+.app .workspace-content > .tools > button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  min-height: 30px;
+  padding: 4px 7px;
+  border-radius: 999px;
+  font-size: 12px;
+  line-height: 1.2;
+}
+
+.app .workspace-content > .tools > button:not(.primary) {
+  color: var(--text);
+  background: var(--control);
+  box-shadow: inset 0 0 0 1px var(--hairline);
+}
+
+.app .workspace-content > .tools > button:not(.primary):hover {
+  background: var(--raised);
+}
+
+.app .workspace-content > .tools > .arrange-button {
+  padding-inline: 7px !important;
+}
+
+.app .tools .compact-tool-icon {
+  display: none;
+}
+
+@container diagram-tools (width < 530px) {
+  .app .workspace-content > .tools > .compact-tool {
+    width: 34px;
+    padding-inline: 0 !important;
+  }
+
+  .app .tools .compact-tool-label {
+    display: none;
+  }
+
+  .app .tools .compact-tool-icon {
+    display: block;
+    width: 16px;
+    height: 16px;
+  }
+}
+
+.app .workspace-content > .tools .layout-indicator {
+  inset: auto auto 2px calc(50% - 4px);
+}
+
+.app .mini-map-surface {
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid var(--glass-edge);
+  border-radius: 22px;
+  background: rgba(var(--glass-rgb), var(--material-alpha, .9));
+  box-shadow: 0 4px 14px var(--neutral-shadow);
+}
+
+.app .mini-map-surface > .react-flow__minimap {
+  z-index: 0;
+}
+
+.app .mini-map-toggle {
+  position: absolute;
+  z-index: 1;
+  top: 5px;
+  right: 5px;
+  width: 26px;
+  height: 26px;
+  min-height: 26px;
+  padding: 4px;
+  border-radius: 50%;
+  color: var(--text);
+  background: var(--raised);
+  box-shadow: inset 0 0 0 1px var(--node-border), 0 1px 3px var(--neutral-shadow);
+}
+
+.app .mini-map-toggle .icon {
+  width: 14px;
+  height: 14px;
+}
+
+.app .mini-map-surface.is-collapsed .mini-map-toggle {
+  inset: 2px;
+  width: auto;
+  height: auto;
+}
+
+.app .commandbar .command-well > :is(.tutorial-entry, .new-project-entry) {
+ width: auto;
+ padding-inline: 10px;
+ border-radius: 999px;
+}
+
+.app .commandbar .command-well > .new-project-entry {
+ white-space: nowrap;
+}

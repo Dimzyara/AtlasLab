@@ -1,0 +1,26 @@
+.web-startup-notice {
+  box-sizing: border-box;
+  width: min(36rem, calc(100% - 2rem));
+  margin: 12vh auto 0;
+  padding: 1.75rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 1rem;
+  background: #f8fafc;
+  color: #172538;
+  font: 1rem/1.55 system-ui, sans-serif;
+}
+
+.web-startup-notice h1 {
+  margin: 0 0 .75rem;
+  font-size: 1.45rem;
+}
+
+.web-startup-notice p { margin: 0; }
+
+@media (prefers-color-scheme: dark) {
+  .web-startup-notice {
+    background: #18202b;
+    border-color: #465263;
+    color: #edf2f8;
+  }
+}

@@ -1,0 +1,6 @@
+.assistant input,.assistant select{width:100%}
+.assistant details,.assistant fieldset{margin-block:12px}
+.assistant summary{cursor:pointer;font-weight:600}
+.assistant .record{border-top:1px solid var(--hairline);justify-items:start}
+.assistant pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:340px;overflow:auto;padding:12px;border:1px solid var(--hairline);border-radius:8px}
+.assistant .action-row button{white-space:normal;text-align:left;height:auto;min-height:32px}

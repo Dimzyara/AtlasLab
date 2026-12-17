@@ -1,0 +1,54 @@
+.app .element-library .inspector-body {padding:12px 14px}
+.app .library-tabs {display:flex;gap:4px;padding:7px 10px;border-bottom:1px solid var(--hairline)}
+.app .library-tabs button {flex:1;min-height:31px;font-size:12px}
+.app .library-tabs .library-close {flex:0 0 32px}
+.app .library-tabs button[aria-pressed='true'] {background:var(--accent-soft);color:var(--accent)}
+.app .element-library .library-search {width:100%;margin-bottom:10px}
+.app .element-library details {margin:0 0 12px}
+.app .element-library summary {font-size:12px;font-weight:650;cursor:pointer;padding:5px 0}
+.app .library-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(76px,1fr));gap:5px;margin-top:5px}
+.app .library-grid button {min-width:0;min-height:55px;display:grid;justify-items:center;align-content:center;gap:3px;padding:5px;font-size:11px;line-height:1.2;overflow-wrap:anywhere}
+.app .library-grid button[draggable='true'] {cursor:grab}
+.app .library-glyph {font-size:22px;line-height:24px;color:var(--accent)}
+.app .library-existing {margin-top:4px}
+.app .library-shell {display:flex;flex-direction:column;height:100%;overflow:hidden;border-radius:24px;background:var(--glass-shine),rgba(var(--glass-rgb),var(--material-alpha,.62));border:1px solid var(--glass-edge);backdrop-filter:blur(18px)}
+.app .library-shell > aside {position:relative;inset:auto;width:100%;height:auto;flex:1;min-height:0;display:flex;visibility:visible;opacity:1;transform:none;pointer-events:auto;background:none;backdrop-filter:none;border:0;border-radius:0;box-shadow:none}
+.app.glass-solid .library-shell {background:rgb(var(--glass-rgb));backdrop-filter:none}
+.app.glass-solid .library-shell > aside {background:none}
+.app .react-flow__node-figure {background:transparent;border:none;box-shadow:none}
+.app .react-flow__node-figure:is(.figure-behind,.canvas-line-node,.figure-node-locked) {pointer-events:none!important}
+.app .canvas-figure {position:relative;color:var(--figure-text,var(--text));line-height:1.25;cursor:inherit}
+.app .figure-outline {position:absolute;inset:0;overflow:visible;pointer-events:none}
+.app .figure-hit-line {pointer-events:stroke}
+.app .canvas-behind:not(.canvas-locked) .figure-shape {pointer-events:stroke}
+.app .canvas-behind:not(.canvas-locked) .figure-caption {pointer-events:auto;width:max-content;max-width:100%;cursor:grab}
+.app .canvas-behind:not(.canvas-locked) .figure-caption:empty {display:none}
+.app .canvas-line-node .figure-caption {pointer-events:none}
+.app .canvas-locked .figure-hit-line {pointer-events:none}
+.app .figure-caption {position:absolute;inset:0;display:grid;align-content:center;padding:8px 12px;font-size:15px;white-space:pre-wrap;overflow:hidden;overflow-wrap:anywhere}
+.app .canvas-area .figure-caption {inset:0 0 auto;padding:12px 16px;font-weight:650}
+.app .canvas-figure-selected,.app .react-flow__node-figure:focus-visible .canvas-figure {outline:1px solid var(--accent);outline-offset:4px}
+.app .figure-resize {position:absolute;right:-7px;bottom:-7px;width:14px;height:14px;padding:0;border:2px solid var(--accent);background:var(--surface,var(--panel));border-radius:3px;cursor:nwse-resize;pointer-events:auto;touch-action:none}
+.app .canvas-fields-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.app .canvas-fields-grid label {display:grid;gap:4px;min-width:0;font-size:12px;color:var(--secondary)}
+.app .canvas-fields-grid :is(input:not([type='color']),select,textarea) {width:100%;min-width:0}
+.app .canvas-field-wide {grid-column:1/-1}
+.app .canvas-color {display:flex;align-items:center;gap:6px;min-height:31px;font-size:11px;overflow-wrap:anywhere}
+.app .canvas-color input {width:28px;height:26px;flex:none;padding:1px;cursor:pointer}
+.app .canvas-inspector-section {margin:10px 0 14px}
+.app .canvas-inspector-section > summary {cursor:pointer;font-size:13px;font-weight:600;margin-bottom:8px}
+.app .canvas-inspector-actions {display:flex;flex-wrap:wrap;gap:5px;margin:8px 0}
+.app .canvas-inspector-actions button {min-height:30px;font-size:11px}
+.app .canvas-layer-list {display:grid;gap:4px;margin:10px 0}
+.app .canvas-layer-list button {text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.app .symbol-node.canvas-painted::before {
+ inset:1px;width:auto;height:auto;
+ background:color-mix(in srgb,var(--card-fill,transparent) var(--card-fill-percent,100%),transparent);
+ border-color:var(--card-border,transparent);
+ border-width:var(--card-border-width,1px);
+ border-style:var(--card-border-style,solid);
+ border-radius:var(--card-radius,16px);
+}
+.app .symbol-node.canvas-painted:is(.chosen,.symbol-active)::before,.app .react-flow__node:focus-visible .symbol-node.canvas-painted::before {outline:1px solid var(--accent);outline-offset:3px}
+.app .symbol-node.canvas-painted :is(.symbol-name,.symbol-summary,.symbol-type) {color:var(--card-text,var(--text));text-align:var(--card-align,center)}
+.app .symbol-node.canvas-painted .symbol-type {justify-content:var(--card-label-align,center)}

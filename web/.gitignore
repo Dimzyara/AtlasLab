@@ -1,0 +1,6 @@
+/dist/
+/release/
+/release-*/
+/server/bin/
+/server/obj/
+/server/wwwroot/

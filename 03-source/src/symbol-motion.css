@@ -1,0 +1,44 @@
+/* Neon icon motion: fixed silhouettes and anchors, local animated details only. */
+.symbol-figure{--neon-ink:var(--object-ink)}
+.app[data-neon=true] .symbol-figure{--neon-ink:var(--neon-color);--object-edge:color-mix(in srgb,var(--neon-color) 77%,var(--node-border));--object-cap:color-mix(in srgb,var(--neon-color) 18%,var(--symbol-paper));filter:drop-shadow(0 0 1px color-mix(in srgb,var(--neon-color) 60%,transparent)) drop-shadow(0 0 8px color-mix(in srgb,var(--neon-color) 26%,transparent)) drop-shadow(0 3px 4px var(--neutral-shadow))}
+.app[data-neon=true][data-theme=light] .symbol-figure{--object-edge:color-mix(in srgb,var(--type-color) 80%,var(--node-border));--neon-ink:var(--type-color);filter:drop-shadow(0 0 1px color-mix(in srgb,var(--neon-color) 50%,transparent)) drop-shadow(0 0 7px color-mix(in srgb,var(--neon-color) 21%,transparent)) drop-shadow(0 3px 4px var(--neutral-shadow))}
+.app[data-neon=true] .symbol-node:hover .symbol-figure,.app[data-neon=true] .symbol-node.chosen .symbol-figure{filter:drop-shadow(0 0 2px color-mix(in srgb,var(--neon-color) 72%,transparent)) drop-shadow(0 0 11px color-mix(in srgb,var(--neon-color) 38%,transparent)) drop-shadow(0 3px 4px var(--neutral-shadow))}
+.symbol-figure .motion{stroke:var(--neon-ink);stroke-width:1.8;fill:none;pointer-events:none}
+.symbol-figure .actor-trace{stroke-dasharray:9 90;stroke-dashoffset:0;opacity:.8;animation:sa-person-trace 7s linear infinite}
+.symbol-figure .lamp{fill:var(--neon-ink);stroke:none;opacity:.55;animation:sa-code-lamp 4.8s ease-in-out infinite}
+.symbol-figure .lamp-two{animation-delay:-1.6s}.symbol-figure .lamp-three{animation-delay:-3.2s}
+.symbol-figure .code-trace{stroke-dasharray:12 49;stroke-dashoffset:0;opacity:.85;animation:sa-code-trace 4.8s linear infinite}
+.symbol-figure .circuit{stroke-dasharray:5 42;stroke-dashoffset:0;opacity:.9;animation:sa-circuit 5.4s linear infinite}
+.symbol-figure .data-trace{stroke-dasharray:22 140;stroke-dashoffset:0;opacity:.85;animation:sa-data-trace 6s linear infinite}
+.symbol-figure .data-second{animation-delay:-3s}
+.symbol-figure .packet{fill:var(--neon-ink);stroke:none;opacity:.65;animation:sa-message 4.2s cubic-bezier(.4,0,.2,1) infinite}
+.symbol-figure .packet-two{animation-delay:-1.4s}.symbol-figure .packet-three{animation-delay:-2.8s}
+.symbol-figure .cell{fill:var(--neon-ink);stroke:none;opacity:.12;animation:sa-table-row 6s ease-in-out infinite}
+.symbol-figure .cell-two{animation-delay:-2s}.symbol-figure .cell-three{animation-delay:-4s}
+.symbol-figure .procedure-trace{stroke-dasharray:12 49;stroke-dashoffset:0;opacity:.9;animation:sa-code-trace 5.4s linear infinite}
+.app[data-icon-motion=off] .symbol-figure .motion,.symbol-node[hidden] .symbol-figure .motion,.symbol-node.symbol-muted .symbol-figure .motion{animation-play-state:paused!important}
+
+@keyframes sa-person-trace{to{stroke-dashoffset:-198}}
+@keyframes sa-code-lamp{0%,100%{opacity:.38}40%,55%{opacity:1}}
+@keyframes sa-code-trace{to{stroke-dashoffset:-122}}
+@keyframes sa-circuit{to{stroke-dashoffset:-94}}
+@keyframes sa-data-trace{to{stroke-dashoffset:-162}}
+@keyframes sa-message{0%{transform:translateX(0);opacity:0}16%{opacity:.9}74%{opacity:.9}100%{transform:translateX(38px);opacity:0}}
+@keyframes sa-table-row{0%,100%{opacity:.07}35%,50%{opacity:.32}}
+
+.app .symbol-node[data-in-view=false] .motion,.app .symbol-node.symbol-muted .motion{animation-play-state:paused!important}
+@media(prefers-reduced-motion:reduce){.app .symbol-figure .motion{animation:none!important}}
+.app.reduced-motion .symbol-figure .motion{animation:none!important}
+
+/* An explicit local exception restores only icon effects, preserving reduced UI motion. */
+.symbol-figure .actor-trace{--symbol-animation:sa-person-trace;--symbol-duration:7s}
+.symbol-figure .lamp{--symbol-animation:sa-code-lamp;--symbol-duration:4.8s;--symbol-easing:ease-in-out}
+.symbol-figure .code-trace{--symbol-animation:sa-code-trace;--symbol-duration:4.8s}
+.symbol-figure .circuit{--symbol-animation:sa-circuit;--symbol-duration:5.4s}
+.symbol-figure .data-trace{--symbol-animation:sa-data-trace;--symbol-duration:6s}
+.symbol-figure .packet{--symbol-animation:sa-message;--symbol-duration:4.2s;--symbol-easing:cubic-bezier(.4,0,.2,1)}
+.symbol-figure .cell{--symbol-animation:sa-table-row;--symbol-duration:6s;--symbol-easing:ease-in-out}
+.symbol-figure .procedure-trace{--symbol-animation:sa-code-trace;--symbol-duration:5.4s}
+.symbol-figure .lamp-two{--symbol-delay:-1.6s}.symbol-figure .lamp-three{--symbol-delay:-3.2s}.symbol-figure .data-second{--symbol-delay:-3s}.symbol-figure .packet-two{--symbol-delay:-1.4s}.symbol-figure .packet-three{--symbol-delay:-2.8s}.symbol-figure .cell-two{--symbol-delay:-2s}.symbol-figure .cell-three{--symbol-delay:-4s}
+.app[data-icon-motion-override=true] .symbol-figure .motion{animation-name:var(--symbol-animation)!important;animation-duration:var(--symbol-duration)!important;animation-timing-function:var(--symbol-easing,linear)!important;animation-iteration-count:infinite!important;animation-delay:var(--symbol-delay,0s)!important}
+.app[data-icon-motion=off] .symbol-figure .motion,.app .symbol-node[data-in-view=false] .motion,.app .symbol-node.symbol-muted .motion{animation-play-state:paused!important}

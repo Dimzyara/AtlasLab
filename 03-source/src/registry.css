@@ -1,0 +1,6 @@
+.registry{overflow-wrap:anywhere;border-bottom:1px solid var(--hairline);padding-bottom:16px}
+.registry-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(215px,100%),1fr));gap:0 12px}
+.registry-grid label,.registry select,.registry input{min-width:0;max-width:100%}
+.registry .record{display:grid;gap:6px;padding:12px 0}
+.registry small{display:block;color:var(--secondary);margin-block:5px}
+.registry button[aria-pressed=true]{font-weight:700;text-decoration:underline;text-underline-offset:4px}

@@ -1,0 +1,16 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {createRequire} from 'node:module';
+import {mkdtempSync,readFileSync,rmSync,writeFileSync} from 'node:fs';
+import {join} from 'node:path';
+import {demo,validate,updateObject,addExisting,removePlacement,scenarioSteps} from '../src/domain.ts';
+const require=createRequire(import.meta.url);const storage=require('../electron/storage.cjs');
+test('Учебная модель корректна; ветви дают разные исходы',()=>{const p=demo();validate(p);assert.deepEqual(scenarioSteps(p.scenarios[0],{s2:'no'}).map(s=>s.id),['s1','s2','s5']);assert.deepEqual(scenarioSteps(p.scenarios[0],{s2:'yes'}).map(s=>s.id),['s1','s2','s3','s4']);});
+test('Переименование изменяет общий объект без копий в представлениях',()=>{const p=updateObject(demo(),'worker',{name:'Новый обработчик'});assert.equal(p.views.filter(v=>v.placements.some(n=>n.objectId==='worker')).length,2);assert.equal(p.objects.filter(o=>o.id==='worker').length,1);assert.equal(p.objects.find(o=>o.id==='worker')!.name,'Новый обработчик');});
+test('Удаление отображения сохраняет объект, общую связь и другое представление',()=>{const p=removePlacement(demo(),'service','worker');assert(p.objects.some(o=>o.id==='worker'));assert(p.relations.some(r=>r.id==='store'));assert(p.views.find(v=>v.id==='processing')!.relationIds.includes('store'));assert(!p.views.find(v=>v.id==='service')!.relationIds.includes('store'));});
+test('Повторное добавление существующего объекта не создаёт дубликат',()=>{const p=addExisting(demo(),'context','worker');assert.equal(addExisting(p,'context','worker'),p);assert.equal(p.objects.length,demo().objects.length);});
+test('Цикл родителей и оборванные ссылки отвергаются',()=>{const p=demo();p.objects.find(o=>o.id==='system')!.parentId='api';assert.throws(()=>validate(p),/циклическая/);const r=demo();r.relations[0].to='absent';assert.throws(()=>validate(r),/отсутствующий/);});
+test('SQLite: полное восстановление описаний, камер, маршрутов, обеих ветвей и Unicode',()=>{const dir=mkdtempSync(join(process.cwd(),'.test-db-'));try{const file=join(dir,'Проект с пробелами.satlas');const p=demo();p.name='Тест 🗺';p.views[1].camera={x:12,y:-4,zoom:.8};p.views[1].routes={enqueue:[{x:4,y:5},{x:20,y:10}]};storage.write(file,p);assert.equal(readFileSync(file).subarray(0,15).toString(),'SQLite format 3');const restored=storage.read(file);validate(restored);assert.deepEqual(restored,JSON.parse(JSON.stringify(p)));assert.equal(restored.scenarios[0].steps[1].paths.length,2);const changed=updateObject(p,'api',{name:'Новая версия'});storage.write(file,changed);assert.deepEqual(storage.read(file),JSON.parse(JSON.stringify(changed)));}finally{rmSync(dir,{recursive:true,force:true,maxRetries:5,retryDelay:100});}});
+test('Повреждённый файл не принимается; неверный проект не перезаписывает существующий',()=>{const dir=mkdtempSync(join(process.cwd(),'.test-db-'));try{const file=join(dir,'test.satlas');storage.write(file,demo());assert.throws(()=>storage.write(file,{format:'bad'}));validate(storage.read(file));const bad=join(dir,'bad.satlas');writeFileSync(bad,'not a database');assert.throws(()=>storage.read(bad));}finally{rmSync(dir,{recursive:true,force:true,maxRetries:5,retryDelay:100});}});
+
+

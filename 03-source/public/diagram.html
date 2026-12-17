@@ -1,0 +1,278 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Service Atlas · Редактор схем</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#081121;color:#ecf5ff;font:14px 'Segoe UI',sans-serif;--m:#70f5d0;--line:#25364c;--dim:#a1b5ce}header,footer,.row,nav,.tools{display:flex;align-items:center;gap:9px}header{height:64px;background:#0d1829;border-bottom:1px solid var(--line);padding:0 22px}strong{font-size:17px;letter-spacing:-.4px}small,label,.dim,footer{color:var(--dim);font-size:13px}i{flex:1}button,input,select,textarea{font:inherit;color:inherit;background:#142339;border:1px solid #30445e;border-radius:9px;padding:10px 13px}button{cursor:pointer;font-weight:550;transition:.15s}button:hover{background:#203953;border-color:#587297}button:disabled{opacity:.36;cursor:default}.primary{color:#05281f;background:var(--m);border-color:transparent}.primary:hover{background:#a1ffe5}.plain{background:transparent;border-color:transparent;color:#bfd0e4}.danger{color:#ff999b}button:focus-visible,input:focus,select:focus,textarea:focus{outline:2px solid var(--m)}main{display:grid;grid-template-columns:1fr clamp(290px,24vw,368px);height:calc(100dvh - 64px);min-height:520px}section{position:relative;overflow:hidden;background:radial-gradient(ellipse at 48% 47%,#122b42,#081121 76%)}#map{display:block;width:100%;height:100%;touch-action:none;user-select:none;cursor:grab}aside{background:linear-gradient(150deg,#122238,#0c1728 50%);border-left:1px solid var(--line);padding:22px;overflow:auto}h2{font-size:23px;margin:6px 0 18px;overflow-wrap:anywhere;letter-spacing:-.6px}h3{font-size:15px;margin:20px 0 12px}p{line-height:1.55;color:#b8cce1}label{display:block;margin:14px 0 6px}input,select,textarea{display:block;width:100%;background:#091526;color:#ebf5ff}textarea{resize:vertical;min-height:60px}hr{border:none;border-top:1px solid var(--line);margin:21px 0}.full{width:100%;margin-top:10px}.list{width:100%;display:flex;gap:10px;text-align:left;align-items:center;padding:11px 6px;border-radius:5px;border:none;border-bottom:1px solid var(--line);background:transparent}.list span{overflow-wrap:anywhere}.list small{display:block;font-weight:400;margin:3px 0}.list b,.accent{color:var(--m)}.list b{font-size:19px}.list:hover{background:#192c42}.tools,nav{position:absolute;background:#0d1b2eea;border:1px solid #2c415b;border-radius:14px;padding:5px;box-shadow:0 12px 30px #0003}nav{top:18px;left:20px;gap:2px}footer{position:absolute;left:20px;right:20px;bottom:18px;pointer-events:none}.tools{position:static;pointer-events:auto;gap:1px}.tools button{padding:7px 10px}.tools span{width:45px;text-align:center}#hint{margin-left:auto;background:#091628da;padding:9px;border-radius:8px;max-width:60%}.tag{color:#92baff;font-size:11px;letter-spacing:1.3px;font-weight:600;text-transform:uppercase}#notice{position:absolute;top:82px;left:50%;transform:translateX(-50%);padding:10px 15px;border-radius:10px;color:var(--m);background:#143434;pointer-events:none;text-align:center}#notice:empty{display:none}.node,.edge{cursor:pointer;outline:none}.node text,.edge text{font:600 17px 'Segoe UI';text-anchor:middle;fill:white;paint-order:stroke;stroke:#0a1525;stroke-width:5px;stroke-linejoin:round}.node .sub{font:14px 'Segoe UI';fill:var(--t)}.node:hover .shape,.node:focus-visible .shape{transform:translateY(-6px)}.shape{transition:.18s}.node:hover .rim,.node:focus-visible .rim,.edge:hover .line,.edge:focus-visible .line{stroke:white;opacity:1}.edge:hover .line{stroke-width:4}.pulse{animation:move 2s linear infinite;pointer-events:none}@keyframes move{to{stroke-dashoffset:-84}}@media(prefers-reduced-motion:reduce){.pulse{animation:none}}@media(max-width:950px){.optional{display:none}header{padding:0 10px}nav{left:8px;top:8px}nav button{padding:9px}aside{padding:14px}footer{left:8px;bottom:8px;right:8px}#hint{font-size:11px}}@media(max-width:720px){main{display:block;height:auto}section{height:56dvh;min-height:375px}aside{border-top:1px solid var(--line)}header strong{font-size:14px}header button{padding:8px}#hint{max-width:48%}header{height:52px}}
+
+body{background:#060f20;--m:#38edbe;--dim:#a6bad2}header{background:#0b1628;height:60px}header strong{letter-spacing:-.5px}main{display:flex;height:calc(100dvh - 60px);min-height:470px}section{display:flex;flex-direction:column;flex:1;min-width:0;background:#060f20}nav,footer{position:static;flex-wrap:wrap;background:none;border:0;border-radius:0;box-shadow:none;padding:14px 20px;gap:6px}nav{padding-bottom:8px}footer{gap:16px;border-top:1px solid #192c43;padding:9px 20px;background:#0b1628}#map{flex:1;height:0;min-height:0;background-image:radial-gradient(#172942 0.8px,transparent 1px);background-size:24px 24px}#panel{width:320px;flex-shrink:0;padding:16px 21px}#panel:empty{display:none}.node text{font:600 16px 'Segoe UI',sans-serif;stroke:#060f20;stroke-width:6px}.node .rim{opacity:0}.node.active .rim,.node:hover .rim,.node:focus-visible .rim{opacity:1}.node:hover .shape,.node:focus-visible .shape{transform:translateY(-3px)}.edge{outline:none}.edge:hover .line,.edge:focus-visible .line{stroke:#fff;stroke-width:4}.packet{stroke-dasharray:6 7 6 7 6 88;animation:travel 2.4s linear infinite;pointer-events:none}.paused .packet{animation-play-state:paused}@keyframes travel{to{stroke-dashoffset:-120}}.key{display:inline-flex;align-items:center;gap:8px}.key:before{content:'';width:28px;border-top:2px solid #849fbe}.key.flow:before{border-top:5px dotted var(--m)}.key.alt:before{border-top:2px dashed #bb98ff}.tools{margin-left:auto;background:transparent;box-shadow:none;padding:0;border:0}#undo,#redo{font-size:21px;padding:4px 8px}#hint{padding:0 20px 11px;text-align:center;max-width:none;background:none;margin:0;color:var(--dim);font-size:13px}.tag{color:#71dfcc}#notice{z-index:5;top:66px}.list svg{width:37px;height:37px;flex:none}.titleIcon{width:64px;height:64px;flex:none}#preview{display:flex;align-items:center;gap:14px;margin:6px 0 15px}#preview h2{margin:0;font-size:21px}#pause{color:var(--m)}.pill{font-size:11px;letter-spacing:1px;border-radius:6px;padding:4px 8px;color:#99b6d6;background:#152743}#count{color:var(--dim);font-size:13px}#brand{display:flex;align-items:center;gap:10px}#fit{white-space:nowrap}button{white-space:nowrap}#type{font-size:14px}#name{font-weight:500}#panel .plain{padding:7px}small{line-height:1.55}#query{margin-bottom:10px}#hint.on{color:var(--m)}
+@media(max-width:1130px){main:has(aside:not(:empty)) .hideSmall{display:none}#count{display:none}}
+@media(max-width:880px){.hideSmall{display:none}header{gap:4px}nav,footer{padding:7px;gap:3px}#hint{font-size:12px;padding:5px}#panel{width:280px;padding:10px 15px}nav button{padding:8px}.key{font-size:11px}.key:before{width:14px}}
+@media(max-width:760px){main{display:block;height:auto}section{height:calc(100dvh - 60px);min-height:390px}main:has(aside:not(:empty)) section{height:53dvh}#panel{width:100%;height:auto}#brand strong{font-size:14px}#save{font-size:12px}nav button{font-size:12px;padding:8px 6px}footer{gap:8px}.tools button{padding:5px}.tools span{width:36px}header{height:54px}.key{gap:4px}#notice{width:max-content;max-width:90%}}
+
+.port{opacity:0;pointer-events:none;cursor:crosshair}
+.node:hover .port,.node:focus-visible .port,.node.active .port,.node.target .port{opacity:1;pointer-events:all}
+.port:hover rect,.port:hover path{stroke:#fff}
+.port:hover rect{fill:#128975}
+.wiring,.wiring .node{cursor:crosshair}
+.wiring .node:not(.target):not(.active) .port{opacity:0}
+.node.target .rim{opacity:1;stroke:#38edbe;fill:#38edbe;fill-opacity:.16;stroke-width:3}
+.node.invalid .rim{stroke:#ff8b89;fill:#ff8b89}
+#ghost{pointer-events:none;fill:none}
+.edge:focus .line,.edge:hover .line{stroke:#ffbd59}.edge:hover .packet{stroke:#ffbd59}
+
+#swap{padding:7px 10px;font-size:13px}#bench{color:#93cdff}#report{position:absolute;bottom:67px;left:18px;background:#102136fa;border:1px solid #45637d;border-radius:14px;padding:16px;max-width:min(440px,93%);line-height:1.75;box-shadow:0 10px 24px #0006;z-index:10}#report b{color:var(--m)}#dismiss{float:right;padding:0 5px}
+.testing main,.testing header{pointer-events:none} @media(max-width:760px){#count{display:block;order:5;flex-basis:100%;text-align:center;font-size:12px;padding-top:5px}}.testing #bench{pointer-events:auto;color:#ffad50}.testing #hint{color:var(--m)}
+#map.overview .node text{font-size:32px;stroke-width:7px}#map.overview .node .rim{stroke-width:5px}#map.overview .node text{transform:translateY(4px)}
+.overview .edge .line{stroke-width:5}.overview .packet{stroke-width:9}
+#map.tracing .edge:not(.near){opacity:.12}#map.tracing .node:not(.near){opacity:.43}.tracing .near .line{stroke-width:6;stroke:#ffb856}.node.invalid .rim{opacity:1}.port>circle,.port>rect,.port>path{transform:scale(var(--pin,1))}
+@media(max-width:1020px){#count{display:none}#swap{font-size:12px}nav{gap:2px}}
+
+#map.tracing .edge.near,#map .edge:is(:hover,:focus){fill:#ffb856}
+#map.tracing .edge.near .line,#map .edge:is(:hover,:focus) .line{stroke:#ffb856}
+#map.tracing .edge.near .packet,#map .edge:is(:hover,:focus) .packet{stroke:#fff1cf}
+#stage{flex:1;position:relative;min-height:0;overflow:hidden}
+#stage #map,#clusters{position:absolute;inset:0;width:100%;height:100%;display:block}
+#clusters[hidden],#map[hidden],#radar[hidden],#backView[hidden],#scope[hidden],#locator[hidden]{display:none}
+#clusters{background:radial-gradient(#172942 1px,transparent 1px) 0 0/24px 24px;overflow:auto;overscroll-behavior:contain}
+#clusters svg{display:block;width:100%;height:100%}
+.cluster{cursor:pointer;outline:none}
+.cluster:hover .frame,.cluster:focus-visible .frame{stroke:#5aefcb;fill:#162c41}
+.cluster text{pointer-events:none}
+#strip{display:flex;align-items:center;gap:6px;padding:4px 20px 10px;flex-wrap:wrap;border-bottom:1px solid #182a40}
+#strip button,#strip select{font-size:13px;border-radius:7px;padding:6px 10px}
+#strip select{width:auto;max-width:180px}
+#strip .chosen{background:#163b3e;color:#79f8d4;border-color:#28736c}
+#scope{display:flex;align-items:center;gap:7px;margin-left:5px;color:#76f6d4;font-weight:600;max-width:100%;overflow-wrap:anywhere}
+#scaleName{margin-left:auto;color:#93afd0;font-size:12px}
+#locator{position:absolute;bottom:12px;right:13px;z-index:3;box-shadow:0 6px 16px #0005;border:1px solid #354c65;background:#0b1729f5;border-radius:11px;overflow:hidden}
+#miniToggle{display:flex;width:100%;align-items:center;gap:12px;justify-content:space-between;font-size:12px;padding:5px 10px;background:transparent;border:none;color:#b9cde3}
+#radar{display:block;width:174px;height:112px;touch-action:none;cursor:crosshair}
+#isolate{background:#193840;border-color:#317172;color:#85ffee;margin:0 0 3px}
+#stage #notice{top:6px}
+#map .node .detail{font:500 12px 'Segoe UI';fill:#acc3d9;display:none}
+#map.details .node .detail{display:block}
+#map.details .node .caption{transform:translateY(-8px)}
+#map .center .rim{stroke:#75ffdb;stroke-width:3;opacity:1}
+#map .center .caption{fill:#73f7d4}
+#map .node .detail,#map .node .caption{pointer-events:none}
+#map .edge .verb{display:none;font:600 11px 'Segoe UI';fill:#efce87;stroke:#060f20;stroke-width:5px}
+#map.details .edge:hover .verb,#map.details .edge:focus .verb{display:block}
+#map .node .detail{stroke-width:3px}
+@media(max-width:1120px){#scaleName{display:none}#strip{padding:3px 8px 7px;gap:4px}#strip button,#strip select{font-size:12px;padding:5px 7px}#strip select{max-width:145px}#radar{width:136px;height:87px}}
+@media(max-width:760px){#strip{gap:4px}#locator{bottom:4px;right:6px}#radar{width:118px;height:76px}#scope{font-size:12px}#miniToggle{font-size:11px;padding:3px 7px}#strip button,#strip select{font-size:11px}#strip select{max-width:120px}}
+
+#stage #map[hidden]{display:none}
+#scope{font-size:13px}
+#focusControls:not([hidden]){display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+#focusControls label{margin:0;font:inherit;color:var(--dim)}
+#focusControls #focusDepth{max-width:none}
+#locator[hidden]+#visibleSummary{display:none}
+#visibleSummary{display:none}
+#map.details .node:hover .detail,#map.details .node.active .detail{display:none}
+#map.details .node:hover .caption,#map.details .node.active .caption{transform:none}
+#stage #map .port{transition:opacity .1s}
+@media(max-width:760px){
+ #stage:has(#locator:not([hidden])) #map{height:calc(100% - 105px)}
+ #stage:has(#locator:not([hidden])) #visibleSummary{display:block;position:absolute;bottom:15px;left:13px;color:#97b1cb;font-size:12px;line-height:1.75;max-width:calc(100% - 162px);pointer-events:none}
+ #visibleSummary b{color:#dfeafa;font-size:14px}
+ #stage:has(#radar[hidden]) #map{height:calc(100% - 30px)}
+ #stage:has(#radar[hidden]) #visibleSummary{display:none}
+ #scope{font-size:12px}
+ #strip #scope{margin-left:1px}
+ #hint{line-height:1.3}
+ main:has(aside:not(:empty)) section{height:60dvh;min-height:510px}
+}
+#palette{position:fixed;inset:auto;margin:0;padding:14px;width:min(352px,calc(100vw - 16px));max-height:calc(100dvh - 16px);border:1px solid #38516d;border-radius:17px;background:#0d1b2ef7;color:inherit;box-shadow:0 16px 54px #0008;backdrop-filter:blur(16px)}
+#palette::backdrop{background:#020a161f}
+#palette .row{margin-bottom:10px}
+#palette .plain{padding:5px 8px}
+#palette h3{margin:0;overflow-wrap:anywhere}
+#palette svg{width:36px;height:36px;flex:none}
+#typeList{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin-top:9px}
+#typeList button{padding:6px 2px;white-space:normal;overflow-wrap:anywhere;font-size:12px;display:flex;flex-direction:column;align-items:center;gap:3px;min-height:77px;line-height:1.15}
+#typeList p{grid-column:1/-1;margin:4px}
+#paletteError{color:#ffacaa;margin-top:6px}
+#placement{display:block;color:#ffcd83}
+#paletteSource{overflow-wrap:anywhere}
+#map .node.marked .rim{opacity:1;stroke:var(--m);fill:var(--m);fill-opacity:.13;stroke-width:3}
+#map .node.marked.invalid .rim{stroke:#ff8b89;fill:#ff8b89}
+#map .node.marked:not(:hover) .port{opacity:0;pointer-events:none}
+#map.moving .port,#map.boxing .port{display:none}
+#map.boxing{cursor:crosshair}
+#map.moving{cursor:grabbing}
+#map.copying{cursor:copy}
+#ghost *{pointer-events:none}
+#ghost .guide{stroke:#78f6df;stroke-width:1;vector-effect:non-scaling-stroke}
+#ghost .marquee{stroke:#38edbe;fill:#38edbe;fill-opacity:.09;stroke-width:1.5;vector-effect:non-scaling-stroke}
+#areaEditor{width:min(340px,94vw);padding:20px;border:1px solid #39556f;border-radius:17px;background:#0d1b2ef7;color:inherit;box-shadow:0 16px 54px #0008}
+#areaEditor::backdrop{background:#020a164d}
+#areaEditor h3{margin:0}
+#areaEditor input[type=color]{height:38px;padding:4px;cursor:pointer}
+#areaEditor .row{flex-wrap:wrap}
+#areaEditor .danger{white-space:normal}
+#areaError{color:#ffacaa}
+#areaAction{color:var(--m);border-color:#28736c;background:#13383b}
+.areaFrame{pointer-events:none;fill-opacity:.055;stroke-opacity:.72;stroke-width:1.5}
+#areaList{max-height:140px;overflow:auto;overflow-wrap:anywhere;line-height:1.55;margin-top:8px;color:#c7e0f6}
+#map .node.member .rim{opacity:1;stroke:var(--area);stroke-width:3;fill:var(--area);fill-opacity:.13}
+#map.inspectArea .node:not(.member),#map.inspectArea .edge{opacity:.23}
+#map .areaFrame.inspect{fill-opacity:.16;stroke-width:3}
+#map .areaHead.inspect>rect{stroke:white;stroke-width:2}
+
+.areaHead{cursor:grab;outline:none}
+.areaHead text{fill:#f4faff;font:600 15px 'Segoe UI';pointer-events:none}
+.areaHead .areaTool{cursor:pointer;outline:none}
+.areaHead:focus-visible>rect,.areaHead:hover>rect,.areaTool:hover rect,.areaTool:focus-visible rect{stroke:white;stroke-width:2}
+.areaHead.marked>rect{stroke:var(--m);stroke-width:3}
+.areaHead.invalid>rect{stroke:#ff8b89;stroke-width:4}
+.gripSize{transform:scale(var(--pin,1))}
+.edgeHandle:hover .gripSize>*:last-child{stroke:white}
+.edgeDragging #edgeHandles{opacity:0}
+.edgeDragging .edge.editing{opacity:.15}
+.edgeDragging .node.target .port{opacity:1}
+#edgeFields{display:grid;grid-template-columns:minmax(0,1fr) 76px;gap:10px}
+#edgeFields label{min-width:0;margin-bottom:0}
+#edgeFields input,#edgeFields select{margin-top:6px;padding:9px 6px}
+#customField[hidden],#resetLabel[hidden]{display:none}
+#panel .list small{overflow-wrap:anywhere}
+.wireLabel{cursor:grab;stroke:#506a89}
+#map.labelDrag,#map.labelDrag .wireLabel{cursor:grabbing}
+.wireLabel.dragging{stroke:var(--m)}
+.wireLabel rect{fill:#0c1a2e;stroke-width:1}
+.wireLabel path{stroke-width:1.5;pointer-events:none}
+.wireLabel text{font:600 12px 'Segoe UI',sans-serif;fill:#edf6ff;stroke:none;text-anchor:middle;pointer-events:none}
+.wireLabel text+text{font-weight:400;fill:#b9cee4}
+.wireLabel.current,.wireLabel:hover{stroke:#ffb856}
+.wireLabel:hover text,.wireLabel.current text:first-of-type{fill:#ffcb83}
+.tracing .wireLabel:not(.near),.inspectArea .wireLabel{opacity:.18}
+.moving #linkLabels,.edgeDragging .wireLabel.current{display:none}
+#contextMenu{position:fixed;z-index:30;width:min(282px,calc(100vw - 16px));max-height:calc(100dvh - 16px);overflow:auto;overscroll-behavior:contain;padding:6px;border:1px solid #405672;border-radius:15px;background:#0d1b2ef7;box-shadow:0 12px 40px #0008;backdrop-filter:blur(16px)}
+#contextMenu .subject{display:block;color:#a8bed6;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:6px 10px 8px}
+#contextMenu button{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;padding:8px 10px;font-size:14px;font-weight:500;white-space:normal;text-align:left;background:transparent;border:0;border-radius:8px}
+#contextMenu button:is(:hover,:focus-visible):enabled{background:#203952;color:#fff;outline-offset:-2px}
+#contextMenu button.danger:is(:hover,:focus-visible){background:#522637;color:#ffd3d3}
+#contextMenu kbd{font:12px 'Segoe UI';color:#a7bdd6;white-space:nowrap}
+#contextMenu hr{margin:5px 6px}
+#map:focus-visible{outline:2px solid #38edbe;outline-offset:-2px}
+#viewSelect{width:min(230px,25vw);font-size:14px;padding:7px 10px}
+#newView{padding:7px 11px}
+#viewDialog{width:min(350px,94vw);padding:20px;border:1px solid #405672;border-radius:16px;background:#0d1b2e;color:inherit}
+#viewDialog::backdrop{background:#020a164d}
+#viewDialog h3{margin:0}
+#catalogResults{max-height:min(350px,42vh);overflow:auto}
+#catalogResults .list{white-space:normal}
+#catalogResults small{font-size:12px}
+#catalogResults button:disabled{opacity:.62}
+#catalogTab,#newTab{flex:1;padding:7px}
+#palette .chosen{color:var(--m);background:#193840;border-color:#317172}
+#paletteTabs[hidden],#catalogResults[hidden],#typeList[hidden]{display:none}
+#viewError{color:#ffacaa}
+.sharedNote{margin:0 0 12px;overflow-wrap:anywhere;line-height:1.45;color:#99cfeb;font-size:13px}
+#map .returnPacket{animation-direction:reverse;animation-delay:-1.2s}
+#stage #emptyView{position:absolute;top:44%;left:50%;transform:translate(-50%,-50%);text-align:center;max-width:92%}
+#emptyView button{margin:4px}
+@media(max-width:760px){#brand strong,#newView span{display:none}#viewSelect{width:32vw}#newView{padding:7px}header{gap:4px}#emptyView{width:90%}}
+#arrangeBar{padding:10px 16px;border-bottom:1px solid #26415b;background:#0d1b2e}
+#arrangeBar:not([hidden]){display:flex;align-items:end;gap:8px;flex-wrap:wrap}
+#arrangeBar label{margin:0;max-width:100%;font-size:12px}
+#arrangeBar select{padding:8px;margin-top:4px;width:auto;max-width:100%;font-size:14px}
+#arrangeBar button{padding:8px 12px}
+#arrangeStatus{flex:1 1 125px;align-self:center;line-height:1.35}
+#arrangeStatus.error{color:#ffb399}
+section:has(#arrangeBar:not([hidden])) :is(nav,#strip){display:none}
+#arrangeBar [hidden]{display:none}
+#arrange{color:#a7e7fa}
+@media(max-width:760px){#arrangeBar{padding:6px;gap:5px}#arrangeBar select{font-size:12px;padding:5px}#arrangeBar button{font-size:12px;padding:6px}#arrangeStatus{font-size:11px}}
+.placementPin{opacity:0;pointer-events:none;cursor:pointer}
+.placementPin circle{fill:#122842;stroke:#7297b6;stroke-width:1.6}
+.placementPin path{fill:#c3d9ee}
+.node:hover .placementPin,.node.active .placementPin,.placementPin.fixed{opacity:1;pointer-events:all}
+.placementPin.fixed circle,#pinObject[aria-pressed=true] circle{stroke:#ffbf65;fill:#48341c}
+.placementPin.fixed path,#pinObject[aria-pressed=true] path{fill:#ffbf65}
+.placementPin:hover circle{stroke:#fff;stroke-width:2.5}
+#map.moving .placementPin,#map.wiring .placementPin,#map.edgeDragging .placementPin{pointer-events:none}
+#pinObject{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-bottom:8px;padding:8px}
+#pinObject svg{width:21px;height:21px}
+#pinObject circle{fill:#122842;stroke:#7297b6;stroke-width:1.6}
+#pinObject path{fill:#c3d9ee}
+#pinObject[aria-pressed=true]{color:#ffcb83;border-color:#805f36;background:#2c261f}
+header{padding:0 14px;gap:8px}#viewSelect{max-width:38vw}#save{color:var(--m)}main{min-height:0}
+</style>
+<header><span class="pill">B15</span><select id="viewSelect" aria-label="Схема"></select><button id="newView" title="Создать схему" aria-label="Создать схему">＋<span> Схема</span></button><i></i><small id="status" class="optional"></small><button class="plain" id="undo" aria-label="Отменить" title="Отменить (Ctrl+Z)">↶</button><button class="plain" id="redo" aria-label="Повторить" title="Повторить (Ctrl+Y)">↷</button><button id="save">Сохранить</button></header>
+<main><section>
+<form id="arrangeBar" hidden aria-label="Предпросмотр расстановки">
+  <label>Объекты<select id="arrangeScope"></select></label>
+  <label>Расстановка<select id="arrangeMode">
+    <optgroup label="Автоматически">
+      <option value="flowX">По связям слева направо</option>
+      <option value="flowY">По связям сверху вниз</option>
+      <option value="grid">Сетка</option>
+    </optgroup>
+    <optgroup label="Выровнять" id="alignModes">
+      <option value="row">В один ряд</option>
+      <option value="column">В одну колонку</option>
+      <option value="top">По верхнему объекту</option>
+      <option value="bottom">По нижнему объекту</option>
+      <option value="left">По левому объекту</option>
+      <option value="right">По правому объекту</option>
+    </optgroup>
+    <optgroup label="Равные интервалы" id="distributeModes">
+      <option value="spaceX">По горизонтали</option>
+      <option value="spaceY">По вертикали</option>
+    </optgroup>
+  </select></label>
+  <label id="densityField">Расстояние<select id="density">
+    <option value="compact">Компактное</option><option value="regular" selected>Обычное</option><option value="wide">Увеличенное</option>
+  </select></label>
+  <small id="arrangeStatus" role="status"></small>
+  <button type="button" class="plain" id="cancelArrange">Отмена</button>
+  <button class="primary" id="applyArrange">Применить</button>
+</form>
+<nav><button class="primary" id="add">＋ Объект</button><button class="plain" id="existing">Из каталога</button><button class="plain" id="join">⤳ Связать</button><button class="plain" id="all">☷ Обзор</button><button class="plain" id="arrange">Расстановка</button><span id="count"></span><i></i><button class="plain" id="bench" title="Проверить построение карты, анимацию и панорамирование">Замер</button><button id="pause" class="plain"></button></nav>
+<div id="strip"><button id="groups">Группы</button><button id="devices">Все объекты</button><select id="groupSelect" aria-label="Открыть группу"></select><button id="backView" hidden>← Назад</button><div id="focusControls" hidden><span id="scope"></span><label for="focusDepth">Глубина</label><select id="focusDepth"><option value="1">Один уровень</option><option value="2">Два уровня</option><option value="all">Полная цепочка</option></select></div><span id="scaleName"></span></div>
+<div id="stage"><svg id="map" tabindex="0" aria-label="Карта сети офиса"></svg><div id="clusters" hidden></div>
+<div id="locator"><button id="miniToggle" aria-expanded="true">Мини-карта <span>−</span></button><svg id="radar" aria-label="Мини-карта. Нажмите или перетащите рамку для навигации" tabindex="0"></svg></div>
+<div id="visibleSummary"></div><div id="emptyView" hidden><button class="primary" id="emptyExisting">Из каталога</button><button id="emptyNew">Новый объект</button></div><div id="notice" role="status"></div></div>
+<div id="report" hidden><button class="plain" id="dismiss" aria-label="Закрыть замер">✕</button><div id="numbers" role="status"></div></div><div id="hint" role="status"></div><footer><span class="key">Связь</span><span class="key flow">Поток</span><span class="key alt">Резерв</span><div class="tools"><button id="minus" class="plain" aria-label="Отдалить">−</button><span id="zoom"></span><button id="plus" class="plain" aria-label="Приблизить">＋</button><button id="fit" class="plain">Вписать</button></div></footer></section><aside id="panel"></aside></main>
+<div id="contextMenu" role="menu" hidden></div>
+<dialog id="viewDialog" aria-labelledby="viewTitle">
+  <form id="viewForm">
+    <div class="row"><h3 id="viewTitle">Новая схема</h3><i></i><button type="button" class="plain" id="cancelView" aria-label="Закрыть">✕</button></div>
+    <label for="viewName">Название схемы</label>
+    <input id="viewName" required maxlength="60" autocomplete="off" autofocus>
+    <small id="viewError" role="alert"></small>
+    <button class="primary full">Создать схему</button>
+  </form>
+</dialog>
+<dialog id="areaEditor" aria-labelledby="areaTitle">
+  <form id="areaForm">
+    <div class="row"><h3 id="areaTitle">Новая область</h3><i></i><button type="button" class="plain" id="areaCancel" aria-label="Закрыть">✕</button></div>
+    <small id="areaCount"></small>
+    <div id="areaList"></div>
+    <label for="areaName">Название области</label>
+    <input required maxlength="48" autocomplete="off" id="areaName" autofocus>
+    <label for="areaColor">Цвет области</label>
+    <input type="color" id="areaColor" value="#38edbe">
+    <div id="areaError" role="alert"></div>
+    <button class="primary full" id="areaSave">Создать</button>
+    <button type="button" class="plain danger full" id="areaRemove">Убрать область, оставить объекты</button>
+  </form>
+</dialog>
+<dialog id="palette" aria-labelledby="paletteTitle">
+  <div class="row"><h3 id="paletteTitle">Новый объект</h3><i></i><button class="plain" id="dismissPalette" aria-label="Закрыть палитру">✕</button></div>
+  <small id="paletteSource"></small>
+  <div id="typePicker">
+    <div id="paletteTabs" class="row"><button id="newTab">Новый</button><button id="catalogTab">Из каталога</button></div>
+    <input id="typeSearch" type="search" aria-label="Поиск типа объекта" placeholder="Поиск типа объекта" autocomplete="off" autofocus>
+    <div id="typeList"></div>
+    <div id="catalogResults" hidden></div>
+  </div>
+  <form id="quickForm" hidden>
+    <button type="button" class="list" id="changeType"></button>
+    <label for="quickName">Название</label>
+    <input id="quickName" maxlength="60" required autocomplete="off">
+    <div id="quickLink"><label for="quickVerb">Тип связи</label><select id="quickVerb"></select><label for="quickDirection">Направление</label><select id="quickDirection"><option value="one">→ В одну сторону</option><option value="both">↔ Запрос и ответ</option></select></div>
+    <div id="paletteError" role="alert"></div>
+    <button class="primary full" id="quickCreate">Создать</button>
+  </form>
+  <small id="placement" role="status"></small>
+</dialog>
+<script src="diagram.js"></script></html>

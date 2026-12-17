@@ -1,0 +1,2 @@
+$atlasHashes=Get-FileHash -Algorithm SHA256 -LiteralPath 'C:\ServiceAtlasQA\app\resources\app\dist\index.html','C:\ServiceAtlasQA\app\resources\app\dist\assets\index-D3UbXTsL.js','C:\ServiceAtlasQA\app\resources\app\electron\model.cjs','C:\ServiceAtlasQA\app\resources\app\package.json'
+@{Processes=@(Get-Process ServiceAtlas -ErrorAction SilentlyContinue).Count; Hashes=@($atlasHashes | Select-Object Path,Hash)} | ConvertTo-Json -Depth 5 | Set-Content C:\ServiceAtlasQA\final-03.json -Encoding UTF8

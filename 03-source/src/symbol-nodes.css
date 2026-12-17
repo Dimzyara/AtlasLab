@@ -1,0 +1,29 @@
+/* Architecture objects: readable labels, semantic silhouettes, stable layout envelope. */
+.app{--scene:#eaf0f4}.app[data-theme=dark]{--scene:#1b2028}
+.app .symbol-node{position:relative;width:244px;height:162px;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;color:var(--text);--type-color:var(--type-light);--symbol-paper:rgba(252,253,255,var(--material-alpha,1));isolation:isolate}
+.app[data-theme=dark] .symbol-node{--type-color:var(--type-dark);--symbol-paper:rgba(48,57,69,var(--material-alpha,1))}
+.app .symbol-node::before{content:"";position:absolute;left:57px;top:-7px;width:130px;height:110px;border-radius:22px;border:1.5px solid transparent;background:transparent;pointer-events:none;transition:border-color .15s,background .15s;z-index:-1}
+.app .symbol-node:hover::before{background:color-mix(in srgb,var(--card) 50%,transparent)}
+.app .symbol-node.chosen::before,.app .symbol-node.symbol-active::before,.app .react-flow__node:focus-visible .symbol-node::before{border-color:var(--accent);background:var(--accent-soft)}
+.app .symbol-node.symbol-muted{opacity:.22}.app .symbol-node.symbol-new{animation:symbol-appear .18s ease-out}
+.app .symbol-figure{position:absolute;left:62px;top:0;width:120px;height:96px;overflow:visible;fill:none;color:var(--type-color);stroke-linecap:round;stroke-linejoin:round;pointer-events:none;filter:drop-shadow(0 3px 4px var(--neutral-shadow));--object-fill:color-mix(in srgb,var(--type-color) 10%,var(--symbol-paper));--object-cap:color-mix(in srgb,var(--type-color) 20%,var(--symbol-paper));--object-edge:color-mix(in srgb,var(--type-color) 60%,var(--node-border));--object-ink:color-mix(in srgb,var(--type-color) 85%,var(--text))}
+.app .symbol-figure *{vector-effect:non-scaling-stroke}.app .symbol-figure .solid{fill:var(--object-fill);stroke:var(--object-edge);stroke-width:1.5}.app .symbol-figure .cap{fill:var(--object-cap);stroke:var(--object-edge);stroke-width:1.5}.app .symbol-figure .rule{fill:none;stroke:var(--object-edge);stroke-width:1.4}.app .symbol-figure .glyph{fill:none;stroke:var(--object-ink);stroke-width:1.7}.app .symbol-figure .tile{fill:var(--symbol-paper);stroke:var(--object-edge);stroke-width:1.3}.app .symbol-figure .dash{stroke-dasharray:4 4}.app .symbol-figure .quiet{fill:var(--object-ink);stroke:none;opacity:.5}.app .symbol-figure .behind{fill:color-mix(in srgb,var(--type-color) 14%,var(--symbol-paper));stroke:var(--object-edge);stroke-width:1.25}
+.app .symbol-name{position:absolute;left:5px;right:5px;top:108px;text-align:center;font-size:15px;font-weight:600;line-height:1.35;letter-spacing:-.12px;color:var(--text);overflow:hidden;white-space:nowrap;text-overflow:ellipsis;pointer-events:none}
+.app .symbol-type{position:absolute;top:133px;left:8px;right:8px;text-align:center;font-size:11px;line-height:1.4;color:var(--secondary);pointer-events:none}
+.app .symbol-summary{display:none;position:absolute;top:149px;left:5px;right:5px;font-size:11px;line-height:1.3;text-align:center;color:var(--secondary);overflow:hidden;white-space:nowrap;text-overflow:ellipsis;pointer-events:none}
+.app[data-object-summaries=true] .symbol-summary{display:block}.app .symbol-node.kind-table .symbol-name,.app .symbol-node.kind-procedure .symbol-name{font-family:Consolas,"SFMono-Regular",monospace;letter-spacing:0}
+.app .symbol-certainty{position:absolute;left:165px;top:0;width:19px;height:19px;line-height:17px;text-align:center;font-size:12px;font-weight:600;border:1px solid var(--node-border);border-radius:50%;color:var(--uncertain);background:var(--card);box-shadow:0 1px 4px var(--neutral-shadow)}.app .symbol-certainty.unknown{color:var(--secondary)}
+.app .symbol-lock{position:absolute;top:-19px;left:0;right:0;text-align:center;font-size:10px;color:var(--muted);line-height:1.4}
+.app button.symbol-inside{position:absolute;left:157px;top:76px;min-width:23px;min-height:21px;height:21px;gap:3px;padding:3px 5px;border:1px solid var(--node-border);border-radius:7px;color:var(--secondary);background:var(--card);font-size:10px;line-height:1;opacity:0;transform:none;transition:opacity .15s,background .15s}
+.app button.symbol-inside .icon{width:11px;height:11px}.app button.symbol-inside:not(.has-contents) .icon{transform:rotate(-90deg)}.app button.symbol-inside.has-contents,.app .symbol-node:hover button.symbol-inside,.app .symbol-node.chosen button.symbol-inside,.app button.symbol-inside:focus-visible{opacity:1}.app button.symbol-inside:hover{background:var(--raised);transform:none}
+.app .symbol-node .react-flow__handle{width:6px!important;height:6px!important;min-width:6px;min-height:6px;opacity:0;z-index:4;border-width:1.5px!important;transition:opacity .12s}
+.app .symbol-node:hover .react-flow__handle,.app .symbol-node.chosen .react-flow__handle,.app .symbol-node.symbol-active .react-flow__handle,.app .react-flow__node:focus-visible .symbol-node .react-flow__handle,.app .symbol-node .react-flow__handle.connecting{opacity:1}
+.app .react-flow__node-card{background:transparent;border:0;box-shadow:none}.app .react-flow__node-card:focus-visible{outline:none}
+@keyframes symbol-appear{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.app .symbol-node{animation:none!important}}
+
+.app .symbol-link-end > .symbol-figure {
+  outline: 2px dashed var(--accent);
+  outline-offset: 3px;
+  border-radius: 12px;
+}

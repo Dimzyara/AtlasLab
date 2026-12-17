@@ -1,0 +1,1 @@
+Get-CimInstance Win32_Process | Where-Object { $_.ExecutablePath -eq 'C:\ServiceAtlasQA\app\ServiceAtlas.exe' -and $_.CommandLine -like '*scenario-profile*' } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }

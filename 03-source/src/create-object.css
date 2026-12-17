@@ -1,0 +1,31 @@
+.app .create-object-backdrop{backdrop-filter:blur(8px);transition:opacity 170ms ease;animation:create-backdrop-in 170ms ease-out both}
+.app .modal.create-object-modal{width:min(500px,calc(100vw - 32px));max-height:calc(100dvh - 32px);padding:26px;border-radius:25px;background:var(--glass-shine),rgba(var(--glass-rgb),.96);border-color:var(--glass-edge);box-shadow:inset 0 1px #ffffff08,0 24px 80px var(--neutral-shadow);animation:create-dialog-in 180ms cubic-bezier(.2,.7,.3,1) both;transition:opacity 170ms ease,translate 170ms ease}
+.app .create-object-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;margin-bottom:23px}
+.app .create-object-heading h2{font-size:23px;font-weight:600;line-height:1.25;letter-spacing:-.6px;margin:0 0 8px;color:var(--text)}
+.app .create-object-heading p{font-size:12px;line-height:1.5;color:var(--secondary);margin:0}
+.app .create-object-close{width:30px;height:30px;min-height:30px;padding:7px;border-radius:50%;flex-shrink:0;background:var(--subtle);color:var(--secondary);transform:none}
+.app .create-object-close .icon{width:16px;height:16px}
+.app .create-field-label,.app .create-name-label{display:block;font-size:12px;color:var(--secondary);line-height:1.5;margin:0 0 10px}
+.app .object-type-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.app button.object-type-tile{height:76px;min-height:76px;padding:10px 3px;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;border:1px solid transparent;border-radius:13px;background:var(--subtle);color:var(--secondary);transition:background 160ms ease,border-color 160ms ease,color 160ms ease;transform:none;box-shadow:none}
+.app button.object-type-tile:hover{background:var(--raised);color:var(--text)}
+.app button.object-type-tile.selected{background:var(--accent-soft);border-color:color-mix(in srgb,var(--accent) 65%,transparent);color:var(--accent)}
+.app .object-type-tile>.icon{width:25px;height:25px}
+.app .object-type-tile>span{font-size:11px;line-height:1.25;white-space:nowrap}
+.app .object-type-check{position:absolute;right:5px;top:5px;width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.app .create-object-modal .object-type-hint{display:flex;align-items:center;min-height:37px;font-size:11px;line-height:1.5;color:var(--muted);margin:0 0 7px}
+.app .create-object-modal .create-name-input{display:block;width:100%;height:44px;padding:0 13px;border:1px solid var(--hairline);border-radius:11px;background:var(--raised);color:var(--text);font-size:13px;box-shadow:none}
+.app[data-theme=dark] .create-object-modal .create-name-input{background:#303741}
+.app .create-name-input::placeholder{color:var(--secondary);opacity:.85}
+.app .create-object-modal .create-name-input:focus{outline:1px solid var(--control-focus,#52749a);outline-offset:-1px}
+.app .create-object-actions{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-top:23px}
+.app .create-object-actions>span{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:11px}
+.app .create-object-actions>span>.icon{width:14px;height:14px}
+.app button.create-object-submit{height:38px;min-height:38px;padding:0 17px;border-radius:19px;font-size:12px;font-weight:600;gap:15px;transform:none}
+.app .create-object-submit svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.app .card.new-object{animation:create-card-in 220ms cubic-bezier(.2,.7,.3,1) both}
+@keyframes create-backdrop-in{from{opacity:0}to{opacity:1}}
+@keyframes create-dialog-in{from{opacity:0;translate:0 7px}to{opacity:1;translate:0 0}}
+@keyframes create-card-in{from{opacity:0;translate:0 6px}to{opacity:1;translate:0 0}}
+@media(max-width:420px){.app .modal.create-object-modal{padding:20px}.app .object-type-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.app .create-object-heading p{font-size:11px}.app .create-object-actions{gap:9px}.app .create-object-actions>span{font-size:10px}}
+@media(prefers-reduced-motion:reduce){.app .create-object-backdrop,.app .create-object-modal,.app .object-type-tile,.app .card.new-object{animation:none!important;transition:none!important}}

@@ -1,0 +1,19 @@
+.live-lesson{border:1px solid var(--glass-edge);border-radius:15px;overflow:hidden;background:var(--surface)}
+.live-lesson-header,.live-lesson-footer{padding:8px 12px}
+.live-lesson-header{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:13px;color:var(--secondary);border-bottom:1px solid var(--glass-edge)}
+.app .live-lesson-header button[aria-pressed="true"],.app .live-lesson[data-beat="group"] .live-lesson-links{border-color:var(--accent);color:var(--text)}
+.live-lesson-map{position:relative;height:clamp(240px,43dvh,385px);background:var(--bg,var(--surface))}
+.live-lesson-map .symbol-inside{display:none}
+.live-lesson-map .symbol-node .react-flow__handle{opacity:1}
+.live-lesson:is([data-beat="ports"],[data-beat="draw"]) [data-id="api"] [data-handleid="port-right-1"],
+.live-lesson:is([data-beat="ports"],[data-beat="draw"]) [data-id="queue"] [data-handleid="port-left-0"]{outline:2px solid var(--accent);outline-offset:3px}
+.live-lesson-draw{stroke:var(--accent);stroke-width:2.5;stroke-linecap:round;stroke-dasharray:1;animation:live-lesson-draw .74s ease-in-out both}
+@keyframes live-lesson-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.live-lesson[data-reduced="true"] .live-lesson-draw{animation:none;stroke-dashoffset:0}
+.live-lesson-form{position:absolute;z-index:8;top:50%;left:50%;transform:translate(-50%,-50%);display:grid;gap:8px;width:min(370px,calc(100% - 32px));padding:15px;border:1px solid var(--glass-edge);border-radius:14px;background:var(--surface);box-shadow:0 16px 40px var(--neutral-shadow)}
+.live-lesson-form small,.live-lesson-form label{color:var(--secondary)}
+.live-lesson-form label{display:grid;gap:4px}
+.live-lesson-form>div,.live-lesson-actions{display:flex;flex-wrap:wrap;gap:7px}
+.live-lesson-footer{border-top:1px solid var(--glass-edge)}
+.app .live-lesson-footer p{margin:0 0 8px;display:flex;align-items:baseline;gap:10px;min-height:2.8em;font-size:13px;line-height:1.4}
+.live-lesson-footer p strong{white-space:nowrap;color:var(--accent);font-variant-numeric:tabular-nums}

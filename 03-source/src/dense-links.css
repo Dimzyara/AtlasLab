@@ -1,0 +1,18 @@
+.app .tools .dense-links-toggle[aria-pressed="true"]{color:var(--text);background:color-mix(in srgb,var(--accent) 18%,var(--surface));border-color:var(--accent)}
+.app .edge-label.bundle-label{display:inline-flex;align-items:center;justify-content:center;gap:4px;width:max-content;max-width:none;min-height:24px;padding:3px 7px;pointer-events:auto;white-space:nowrap;color:var(--text);border-color:var(--accent);background:var(--surface);cursor:pointer}
+.bundle-label .icon{width:12px;height:12px}
+.bundle-label[aria-expanded="true"] .icon{transform:rotate(180deg)}
+
+.app button.edge-label.trace-label {
+  min-height: 0;
+  pointer-events: auto;
+}
+.app button.edge-label.movable-label {
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+.app button.edge-label.dragging-label {
+  cursor: grabbing;
+  z-index: 1;
+}
