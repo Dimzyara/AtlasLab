@@ -10,7 +10,12 @@
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="Microsoft.Data.Sqlite" Version="10.0.15" />
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.Negotiate" Version="10.0.15" />
+    <PackageReference Include="Npgsql" Version="10.0.4" />
     <PackageReference Include="Jint" Version="4.17.0" />
     <EmbeddedResource Include="../../03-source/electron/model.cjs" LogicalName="Atlas.Model" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="../../03-source/a2-runtime/**/*" Link="a2/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>

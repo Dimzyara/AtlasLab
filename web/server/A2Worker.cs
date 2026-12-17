@@ -9,13 +9,13 @@ internal static class A2Worker
     private static readonly TimeSpan Timeout = TimeSpan.FromSeconds(15);
     private static readonly SemaphoreSlim Slots = new(2);
 
-    public static async Task<byte[]> AnalyzeProject(AtlasStore store, string projectId, AtlasUser user, long expected,
+    public static async Task<byte[]> AnalyzeProject(IProjectRepository store, string projectId, AtlasUser user, long expected,
         HttpRequest request, CancellationToken cancellationToken)
     {
-        store.RequireRevision(projectId, user, expected);
+        await store.RequireRevisionAsync(projectId, user, expected);
         var output = await Analyze(request, cancellationToken);
         cancellationToken.ThrowIfCancellationRequested();
-        store.RequireRevision(projectId, user, expected);
+        await store.RequireRevisionAsync(projectId, user, expected);
         return output;
     }
 
